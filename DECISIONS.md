@@ -2,24 +2,25 @@
 
 ## Technical & Design Decisions (Take-Home Assessment)
 
-### 1. Why Vite + React + Vanilla CSS (Custom Properties & CSS Modules) over plain HTML/CSS or Next.js?
-- **Rejected Alternative:** Plain HTML/CSS or Next.js.
-- **Why this approach wins:** Next.js introduces unnecessary server rendering / routing complexity for a single high-conversion home page. Plain HTML requires repetitive manual DOM wiring for rich interactive widgets (e.g. the live test quarantine matrix & slider simulator). Vite + React provides instant HMR development, clean component isolation, zero bundle bloat, and standard 1-click deployment compatibility with Vercel, Netlify, and GitHub Pages. Using standard CSS custom properties guarantees flawless, zero-flicker dark/light mode toggling across all cards without Tailwind utility overhead.
+### 1. Why this ingestion strategy over the obvious alternative you rejected?
+- **Rejected Alternative:** Heavy synchronous polling agents or modifying developer test runner scripts directly.
+- **Why this approach wins:** Polling GitHub/GitLab REST APIs continuously introduces API rate-limit bottlenecks and runner execution overhead. Instead, Vigil CI uses a **zero-overhead Webhook & OIDC Event Ingestion strategy**. Pipeline telemetry payloads (JUnit XML / JSON logs) are streamed asynchronously upon job completion via Webhooks without slowing down runner speed or touching core application code.
 
 ---
 
-### 2. Time-Limit Trade-Offs & 1-Week Roadmap
-- **Trade-off under time limit:** The live interactive test inspector matrix uses pre-calculated mock telemetry objects rather than a live Webhook server or real GitHub Action API polling.
-- **What I'd build with a full week:**
-  1. A real GitHub Action Integration Marketplace app that receives live `workflow_run` webhooks over WebSockets.
+### 2. One trade-off made under the time limit, and what you'd do with a real week.
+- **Time-limit Trade-off:** The live interactive test inspector matrix uses pre-calculated mock telemetry state objects rather than a live Webhook ingestion server and WebSocket listener.
+- **What I'd build with a real week:**
+  1. A real GitHub Actions Integration App receiving live `workflow_run` webhooks over WebSockets.
   2. Canvas-rendered execution timeline graphs tracking flakiness confidence scores over 30-day build history.
   3. Interactive inline YAML generator allowing engineers to copy-paste custom `.github/workflows/vigil.yml` configs directly into their repositories.
 
 ---
 
-### 3. AI Assistance & Personal Verification
-- **Where AI was used:** AI was used for initial component scaffolding and inline CSS token generation.
+### 3. Where did you use AI tools, and what did you personally verify or change afterward?
+- **Where AI was used:** AI was used for component scaffolding, 3D logo asset generation, and CSS token layout exploration.
 - **What I personally verified and refined:**
   - **Honesty Audit:** Rigorously reviewed all visual copy to ensure zero fabricated user counts, zero fake company logos, and zero fake testimonials. Replaced fluff with honest, high-conviction engineer copy.
-  - **Bonus Round:** Implemented a hidden interactive easter egg console for evaluators to discover.
-  - **Responsive Layout Verification:** Verified fluid scaling from 390px (iPhone mobile layout) to 1440px (Desktop wide layout) with zero horizontal scroll overflow.
+  - **Theme & Color Calibration:** Personally calibrated the Electric Indigo Blue theme (`#6366F1`) across Light/Dark modes, ensuring buttons, badges, modals, and tab favicons updated uniformly.
+  - **Session State & Responsiveness:** Built and verified persistent login session state handling and mobile (390px) to desktop (1440px) fluid layouts without horizontal scroll.
+  - **Bonus Round:** Added a hidden interactive easter egg console.
